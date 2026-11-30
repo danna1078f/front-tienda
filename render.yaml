@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: front-tienda
+    runtime: static
+    staticPublishPath: .
+    buildCommand: echo "Sin build"

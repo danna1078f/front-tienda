@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>Tienda</h1>
+        <p id="count" class="muted">Cargando…</p>
+      </div>
+      <button id="btn-new" class="btn primary" type="button">Nuevo producto</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="toolbar" aria-label="Filtros">
+      <input id="search" type="search" placeholder="Buscar por nombre o descripción" aria-label="Buscar productos" autocomplete="off">
+      <div id="chips" class="chips" role="group" aria-label="Categorías"></div>
+    </section>
+    <div id="status" class="status" hidden></div>
+    <section id="grid" class="grid"></section>
+  </main>
+
+  <dialog id="dialog">
+    <form id="form">
+      <h2 id="dialog-title">Nuevo producto</h2>
+      <label>Nombre <input id="f-name" required></label>
+      <label>Descripción <textarea id="f-description" rows="3" required></textarea></label>
+      <label>Categoría <input id="f-category" list="categories" required></label>
+      <datalist id="categories"></datalist>
+      <div class="row">
+        <label>Precio (COP) <input id="f-price" type="number" min="0" step="1" required></label>
+        <label>Stock <input id="f-stock" type="number" min="0" step="1" value="0" required></label>
+      </div>
+      <label class="check"><input id="f-active" type="checkbox" checked> Producto activo</label>
+      <p id="form-error" class="form-error" hidden></p>
+      <div class="actions">
+        <button id="btn-cancel" class="btn" type="button">Cancelar</button>
+        <button id="btn-save" class="btn primary" type="submit">Crear producto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
