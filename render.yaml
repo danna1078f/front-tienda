@@ -3,4 +3,8 @@ services:
     name: front-tienda
     runtime: static
     staticPublishPath: .
-    buildCommand: echo "Sin build"
+    buildCommand: ""
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
